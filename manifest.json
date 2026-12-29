@@ -1,0 +1,258 @@
+{
+  "manifest_version": 3,
+  "name": "Bikupon.co 🏷️",
+  "version": "13.8",
+  "description": "Bikupon.co Token Eklentisi",
+  "icons": {
+    "16": "icons/favicon-16x16.png",
+    "32": "icons/favicon-32x32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png",
+    "192": "icons/android-chrome-192x192.png",
+    "512": "icons/android-chrome-512x512.png"
+  },
+  "permissions": [
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "declarativeNetRequest",
+    "cookies",
+    "declarativeNetRequestFeedback",
+    "tabs",
+    "webNavigation",
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "activeTab",
+    "browsingData"
+  ],
+  "host_permissions": [
+    "https://*.fd-api.com/*",
+    "http://localhost/*",
+    "https://yemeksepeti.com/*",
+    "https://www.yemeksepeti.com/*",
+    "https://yemeksepeti.com/",
+    "https://*.yemeksepeti.com/*",
+    "https://*.www.yemeksepeti.com/*",
+    "https://www.yemeksepeti.com/",
+    "http://www.yemeksepeti.com/*",
+    "http://yemeksepeti.com/",
+    "http://*.yemeksepeti.com/*",
+    "http://*.www.yemeksepeti.com/*",
+    "http://www.yemeksepeti.com/",
+    "http://migros.com.tr/",
+    "https://www.migros.com.tr/",
+    "https://*.www.migros.com.tr/*",
+    "http://www.migros.com.tr/",
+    "http://*.www.migros.com.tr/*",
+    "https://*.migros.com.tr/*",
+    "http://*.migros.com.tr/*",
+    "https://rest.migros.com.tr/*",
+    "http://rest.migros.com.tr/*",
+    "https://*.rest.migros.com.tr/*",
+    "http://*.rest.migros.com.tr/*",
+    "https://tr.fd-api.com/*",
+    "https://*.tr.fd-api.com/*",
+    "https://api.tgoapis.com/*",
+    "https://*.tgoapis.com/*",
+    "http://api.tgoapis.com/*",
+    "http://*.tgoapis.com/*",
+    "https://tgoyemek.com/*",
+    "https://*.tgoyemek.com/*",
+    "http://tgoyemek.com/*",
+    "http://*.tgoyemek.com/*",
+    "http://*.tgoapps.com/*",
+    "http://tgoapps.com/*",
+    "https://tgoapps.com/*",
+    "https://*.tgoapps.com/*",
+    "https://maps.googleapis.com/*",
+    "https://bikupon.co/*",
+    "https://*.bikupon.co/*",
+    "https://payment.tgoapps.com/*",
+    "https://*.payment.tgoapps.com/*",
+    "https://uber.com/*",
+    "http://uber.com/*",
+    "https://*.uber.com/*",
+    "http://*.uber.com/*",
+    "https://cdn-net.com/*",
+    "http://cdn-net.com/*",
+    "https://*.cdn-net.com/*",
+    "http://*.cdn-net.com/*",
+    "https://cdn-path.com/*",
+    "http://cdn-path.com/*",
+    "https://*.cdn-path.com/*",
+    "http://*.cdn-path.com/*",
+    "https://www.sikayetvar.com/*",
+    "https://sikayetvar.com/*",
+    "http://www.sikayetvar.com/*",
+    "http://sikayetvar.com/*",
+    "https://user-api-gw.coffy.com.tr/*",
+    "https://*.coffy.com.tr/*",
+    "https://*.masterpassturkiye.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Token Ekranı",
+    "default_icon": {
+      "16": "icons/favicon-16x16.png",
+      "32": "icons/favicon-32x32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png",
+      "192": "icons/android-chrome-192x192.png",
+      "512": "icons/android-chrome-512x512.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ui.masterpassturkiye.com/*mp-3d-client-success*",
+        "https://ui.masterpassturkiye.com/*mp-3d-client-error*",
+        "https://user-api-gw.coffy.com.tr/masterpass/*",
+        "https://*.coffy.com.tr/masterpass/*"
+      ],
+      "js": [
+        "src/coffy/mp3dReturn.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.yemeksepeti.com/*",
+        "https://yemeksepeti.com/*",
+        "http://*.yemeksepeti.com/*"
+      ],
+      "css": [
+        "src/yemeksepeti/hideReviewSurvey.css"
+      ],
+      "js": [
+        "src/yemeksepeti/hideOrder.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.yemeksepeti.com/*",
+        "https://yemeksepeti.com/*",
+        "http://*.yemeksepeti.com/*"
+      ],
+      "js": [
+        "src/yemeksepeti/ysInterceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://tgoyemek.com/*",
+        "https://*.tgoyemek.com/*"
+      ],
+      "js": [
+        "src/trendyol/tyMissingInfoGuard.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://tgoyemek.com/*",
+        "https://*.tgoyemek.com/*"
+      ],
+      "js": [
+        "src/trendyol/tySessionUi.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://uber.com/*",
+        "http://uber.com/*",
+        "https://*.uber.com/*",
+        "http://*.uber.com/*",
+        "https://cdn-net.com/*",
+        "http://cdn-net.com/*",
+        "https://*.cdn-net.com/*",
+        "http://*.cdn-net.com/*",
+        "https://cdn-path.com/*",
+        "http://cdn-path.com/*",
+        "https://*.cdn-path.com/*",
+        "http://*.cdn-path.com/*"
+      ],
+      "js": [
+        "src/uber/navigatorOverride.js",
+        "src/uber/uberInterceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.yemeksepeti.com/*",
+        "https://yemeksepeti.com/*",
+        "http://*.yemeksepeti.com/*",
+        "https://*.migros.com.tr/*",
+        "http://*.migros.com.tr/*",
+        "https://tr.fd-api.com/*",
+        "https://tgoyemek.com/*",
+        "https://*.tgoyemek.com/*",
+        "http://tgoyemek.com/*",
+        "http://*.tgoyemek.com/*",
+        "https://trendyol.com/*",
+        "https://*.trendyol.com/*",
+        "http://trendyol.com/*",
+        "http://*.trendyol.com/*",
+        "https://bikupon.co/*",
+        "https://*.bikupon.co/*",
+        "https://uber.com/*",
+        "http://uber.com/*",
+        "https://*.uber.com/*",
+        "http://*.uber.com/*",
+        "https://cdn-net.com/*",
+        "http://cdn-net.com/*",
+        "https://*.cdn-net.com/*",
+        "http://*.cdn-net.com/*",
+        "https://cdn-path.com/*",
+        "http://cdn-path.com/*",
+        "https://*.cdn-path.com/*",
+        "http://*.cdn-path.com/*",
+        "*://localhost/*",
+        "https://www.sikayetvar.com/*",
+        "https://sikayetvar.com/*"
+      ],
+      "js": [
+        "src/core/loginRedirect.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "browser-polyfill.js",
+        "inject.js",
+        "crypto-js.min.js",
+        "generate-rsig.js",
+        "src/core/endpoints.js",
+        "src/core/helpers.js",
+        "src/ui/styles.js",
+        "src/ui/ui.js",
+        "src/api/migros.js",
+        "src/migros/mgInterceptor.js",
+        "src/trendyol/tyInterceptor.js",
+        "src/yemeksepeti/ysInterceptor.js",
+        "src/uber/navigatorOverride.js",
+        "src/uber/uberInterceptor.js",
+        "assets/html/coffy.html",
+        "assets/js/theme-init.js",
+        "content/coffy.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
